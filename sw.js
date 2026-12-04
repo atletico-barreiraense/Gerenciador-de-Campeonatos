@@ -1,8 +1,8 @@
 // Service worker do Gerenciador de Campeonatos.
 // Páginas e arquivos do site: rede primeiro (atualização vale na hora), cópia salva como reserva para abrir sem internet.
 // Fontes do Google: usa a cópia salva e atualiza em segundo plano.
-const C = 'gc-v1';
-const ARQUIVOS = ['./', 'index.html', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
+const C = 'gc-v2';
+const ARQUIVOS = ['./', 'index.html', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'escudo.webp'];
 const FONTES = ['https://fonts.googleapis.com', 'https://fonts.gstatic.com'];
 
 self.addEventListener('install', e => {

@@ -947,8 +947,21 @@ function normalizeTie(t) {
   base.id = String(t.id || uid());
   return { ...base, legs: t.legs.map((g, k) => { const x = normalizeGame(g, 'ko'); x.leg = k; return x; }) };
 }
+// Um arquivo importado pode ter sido adulterado: os códigos internos vão para dentro do HTML, então só letras, números, _ e - passam.
+const ID_KEYS = new Set(['id', 'home', 'away', 'team', 'player', 'assist', 'mvp', 'stage', 'group', 'round', 'leg']);
+function cleanIds(o, all) {
+  if (Array.isArray(o)) { o.forEach((v, i) => { if (typeof v === 'string') { if (all) o[i] = v.replace(/[^\w-]/g, ''); } else cleanIds(v, all); }); return; }
+  if (!o || typeof o !== 'object') return;
+  Object.keys(o).forEach(k => {
+    if (typeof o[k] === 'string') { if (ID_KEYS.has(k)) o[k] = o[k].replace(/[^\w-]/g, ''); }
+    else if (o[k] && typeof o[k] === 'object') {
+      if (ID_KEYS.has(k)) o[k] = null; else cleanIds(o[k], k === 'groups');
+    }
+  });
+}
 function normalizeChamp(c) {
   if (!c || !Array.isArray(c.teams)) throw new Error('Campeonato inválido');
+  cleanIds(c);
   c.id = String(c.id || uid()).replace(/[^a-z0-9]/gi, '').toLowerCase() || uid();
   c.name = String(c.name || 'Campeonato').slice(0, 80);
   c.format = ['liga', 'grupos', 'mata'].includes(c.format) ? c.format : 'liga';
